@@ -121,11 +121,15 @@
   }
 
   /* ---------- приветствие ---------- */
-  function greet() {
-    const name = (p.name || "").split(" ")[0] || "партнёр";
+  /* куда вести «живого человека»: сначала MAX, потом ВК, потом Telegram, иначе контакты на странице */
+  function contactUrl() {
+    return (p.max || p.vk || p.telegram || "#contacts").trim();
+  }
+
+  function greet() {    const name = (p.name || "").split(" ")[0] || "партнёр";
     bubble(
       `Привет! Я помощник по каталогу Greenway. Подскажу продукт, цену и как оформить заказ.\n` +
-      `Отвечаю по данным каталога от 13.11.2026 — если что-то сложнее, зовите живого человека: <a href="${GW_LINKS.raw()}" target="_blank" rel="noopener">${name}</a> на связи.`,
+      `Отвечаю по данным каталога от 13.11.2026 — если что-то сложнее, зовите живого человека: <a href="${contactUrl()}" target="_blank" rel="noopener">${name}</a> на связи.`,
       "ai-msg--bot"
     );
     bubble("Ответы формирует AI-помощник: они носят информационный характер и не являются медицинской рекомендацией. Не отправляйте здесь персональные данные — телефоны, адреса, номера документов и карт.", "ai-msg--note");
@@ -186,7 +190,7 @@
         html:
           `Я не даю медицинских рекомендаций и не заменяю врача — это важно.\n` +
           `Могу рассказать про состав и назначение продукта из каталога, а по состоянию здоровья лучше к специалисту. ` +
-          `Если хотите, передам вопрос партнёру: <a href="${p.whatsapp || "#"}" target="_blank" rel="noopener">WhatsApp</a>.`,
+          `Если хотите, передам вопрос партнёру: <a href="${p.max || "#"}" target="_blank" rel="noopener">MAX</a> или <a href="${p.vk || "#"}" target="_blank" rel="noopener">ВКонтакте</a>.`,
         note: "БАД не являются лекарством. Приём согласуйте с врачом.",
       };
     }
@@ -230,7 +234,7 @@
       return {
         html:
           `Доставка и оплата оформляются на официальном сайте — там же виден срок для вашего города.\n` +
-          `Если нужна помощь с оформлением или пунктом выдачи, напишите мне: <a href="${p.whatsapp || "#"}" target="_blank" rel="noopener">WhatsApp</a> / <a href="${p.telegram || "#"}" target="_blank" rel="noopener">Telegram</a>.`,
+          `Если нужна помощь с оформлением или пунктом выдачи, напишите мне: <a href="${p.max || "#"}" target="_blank" rel="noopener">MAX</a> / <a href="${p.vk || "#"}" target="_blank" rel="noopener">ВКонтакте</a>.`,
       };
     }
 
@@ -246,9 +250,9 @@
       return {
         html:
           `Конечно, вот прямые контакты:\n` +
-          `<a href="${p.telegram || "#"}" target="_blank" rel="noopener">Telegram</a> · ` +
-          `<a href="${p.whatsapp || "#"}" target="_blank" rel="noopener">WhatsApp</a> · ` +
-          `<a href="${p.phoneHref || "#"}">${GW.esc(p.phone || "")}</a>\n` +
+          `• <a href="${p.max || "#"}" target="_blank" rel="noopener">MAX</a> — быстрее всего\n` +
+          `• <a href="${p.vk || "#"}" target="_blank" rel="noopener">ВКонтакте</a> — новости и встречи\n` +
+          `• <a href="${p.telegram || "#"}" target="_blank" rel="noopener">Telegram</a>\n` +
           `${GW.esc(p.hours || "")}`,
       };
     }
@@ -274,7 +278,7 @@
         `Пока не понял запрос. Могу помочь так:\n` +
         `• подобрать продукт — напишите задачу («для кухни», «витамины», «для волос»);\n` +
         `• объяснить заказ, доставку и PV;\n` +
-        `• передать вопрос партнёру — <a href="${p.whatsapp || "#"}" target="_blank" rel="noopener">WhatsApp</a>.\n\n` +
+        `• передать вопрос партнёру — <a href="${p.max || "#"}" target="_blank" rel="noopener">MAX</a>.\n\n` +
         `Или откройте <a href="catalog.html">каталог</a> и воспользуйтесь поиском.`,
     };
   }
@@ -361,6 +365,8 @@
     if (location.hash === "#ai") toggle(true);
   });
 })();
+
+
 
 
 
