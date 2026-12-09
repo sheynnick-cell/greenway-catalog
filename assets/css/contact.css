@@ -1,0 +1,101 @@
+/* Плавающий блок связи */
+/* ---------- плавающий блок связи ---------- */
+.cw {
+  position: fixed; right: 18px; bottom: 84px; z-index: 60;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.cw__btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 12px 18px; border-radius: 999px; cursor: pointer;
+  background: #17664B; color: #FBF6EA; border: 0;
+  font-size: 13.5px; font-weight: 650; letter-spacing: .01em;
+  box-shadow: 0 16px 34px -18px rgba(14, 33, 26, .85), inset 0 1px 0 rgba(255,255,255,.18);
+  transition: transform .18s cubic-bezier(.22,.61,.36,1), box-shadow .18s;
+}
+.cw__btn:hover { transform: translateY(-2px); }
+.cw__panel {
+  width: 232px; padding: 8px; border-radius: 18px;
+  background: #FBF6EA; border: 1px solid rgba(43,58,44,.12);
+  box-shadow: 0 26px 60px -34px rgba(14, 33, 26, .9);
+  display: grid; gap: 4px;
+}
+.cw__panel[hidden] { display: none; }
+.cw__item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 12px;
+  color: #23321F; text-decoration: none; font-size: 13.5px;
+}
+.cw__item:hover { background: rgba(23, 102, 75, .10); }
+.cw__item svg { color: #17664B; flex: none; }
+.cw__note {
+  margin: 6px 6px 4px; font-size: 11px; color: #7C8A70; line-height: 1.4;
+}
+html[dir="rtl"] .cw { right: auto; left: 18px; align-items: flex-start; }
+html[dir="rtl"] .cw__item { flex-direction: row-reverse; }
+
+
+
+/* ---------- кнопка «Написать в MAX» с выбором канала ---------- */
+.cpick { position: relative; display: inline-flex; }
+.cpick__caret { display: inline-flex; margin-left: 8px; opacity: .75; }
+.cpick__menu {
+  position: fixed !important; left: 0; top: 0; z-index: 9998;
+  overflow-y: auto; overscroll-behavior: contain;
+  min-width: 208px; padding: 6px; display: grid; gap: 2px;
+  background: #fff; border: 1px solid rgba(14,33,26,.14); border-radius: 14px;
+  box-shadow: 0 26px 60px -34px rgba(14,33,26,.65);
+}
+.cpick__menu[hidden] { display: none; }
+.cpick__item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 11px; border-radius: 10px;
+  color: #1E2B23; text-decoration: none; font-size: 14px; font-weight: 500;
+}
+.cpick__item:hover { background: rgba(23,102,75,.10); }
+.cpick__item svg { color: #17664B; flex: none; }
+.cpick__item[data-cp="max"] { font-weight: 700; }
+.cpick__item[data-cp="max"] svg { color: #0B3B2E; }
+html[dir="rtl"] .cpick__menu { left: auto; right: 0; }
+
+/* в контрастном режиме — без прозрачности и с обводкой */
+html[data-a11y-contrast] .cpick__menu { border: 2px solid #000; box-shadow: none; }
+html[data-a11y-contrast] .cpick__item { color: #000; }
+html[data-a11y-contrast] .cpick__item:hover { background: #FFEE00; }
+
+/* MAX — основной канал в плавающем блоке */
+.cw__item[data-cw="max"] { font-weight: 700; }
+.cw__item[data-cw="max"] svg { color: #0B3B2E; }
+
+
+
+/* ---------- зелёная панель визитки: чем полезен партнёр ---------- */
+.vcard__points {
+  list-style: none; margin: 18px 0 0; padding: 0;
+  display: grid; gap: 12px; position: relative; z-index: 1;
+}
+.vcard__points li {
+  display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start;
+  font-size: 13.5px; line-height: 1.42; color: rgba(255,255,255,.92);
+}
+.vcard__tick {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(169,217,107,.22); color: #C7E7A2;
+  box-shadow: inset 0 0 0 1px rgba(199,231,162,.45);
+}
+.vcard__status {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 16px; padding: 7px 12px; border-radius: 999px;
+  font-size: 12.5px; color: #E8F3D6;
+  background: rgba(255,255,255,.10);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16);
+  position: relative; z-index: 1; align-self: flex-start;
+}
+.vcard__status i {
+  width: 8px; height: 8px; border-radius: 50%; background: #A9D96B;
+  box-shadow: 0 0 0 3px rgba(169,217,107,.25);
+}
+@media (max-width: 720px) {
+  .vcard__points li { font-size: 13px; }
+}

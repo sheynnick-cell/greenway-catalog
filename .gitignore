@@ -1,0 +1,28 @@
+# служебные и временные файлы
+_*.html
+*.log
+*.tmp
+.server.json
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# редакторы
+.vscode/
+.idea/
+
+# не коммитим тяжёлые резервные копии и исходники каталогов
+backups/
+catalogs/
+tools/
+style-previews/
+
+# системное
+node_modules/
+__pycache__/
+
+# резервные копии и отладочные страницы
+*.bak-*
+concepts.bak-*/
+diag.html
+gw.ico

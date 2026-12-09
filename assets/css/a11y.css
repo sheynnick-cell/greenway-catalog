@@ -1,0 +1,317 @@
+/* =====================================================================
+   Версия для слабовидящих (превью-слой).
+   Управление: html[data-a11y-scale="…"], html[data-a11y-contrast],
+   html[data-a11y-links], html[data-a11y-motion], html[data-a11y-read]
+   ===================================================================== */
+
+/* --- размер текста: масштабируем всю страницу --- */
+html[data-a11y-scale="125"] body { zoom: 1.25; }
+html[data-a11y-scale="150"] body { zoom: 1.5; }
+html[data-a11y-scale="200"] body { zoom: 2; }
+
+/* --- высокий контраст --- */
+html[data-a11y-contrast] body {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+html[data-a11y-contrast] .hdr,
+html[data-a11y-contrast] .ftr,
+html[data-a11y-contrast] .cta,
+html[data-a11y-contrast] .goals,
+html[data-a11y-contrast] .goals__in,
+html[data-a11y-contrast] .vcard__side,
+html[data-a11y-contrast] .ai-fab,
+html[data-a11y-contrast] .cw__btn {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #000 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+html[data-a11y-contrast] .hdr *,
+html[data-a11y-contrast] .ftr *,
+html[data-a11y-contrast] .cta *,
+html[data-a11y-contrast] .goals *,
+html[data-a11y-contrast] .vcard__side * { color: #FFFFFF !important; }
+html[data-a11y-contrast] .card,
+html[data-a11y-contrast] .brand-card,
+html[data-a11y-contrast] .fact,
+html[data-a11y-contrast] .step,
+html[data-a11y-contrast] .faq details,
+html[data-a11y-contrast] .vcard__main,
+html[data-a11y-contrast] .chip,
+html[data-a11y-contrast] input,
+html[data-a11y-contrast] select {
+  background: #FFFFFF !important;
+  color: #000 !important;
+  border: 2px solid #000 !important;
+  box-shadow: none !important;
+}
+html[data-a11y-contrast] .btn {
+  background: #000 !important;
+  color: #FFF !important;
+  border: 2px solid #000 !important;
+  box-shadow: none !important;
+}
+html[data-a11y-contrast] .btn--ghost {
+  background: #FFF !important;
+  color: #000 !important;
+  border: 2px solid #000 !important;
+}
+html[data-a11y-contrast] .eyebrow,
+html[data-a11y-contrast] .muted,
+html[data-a11y-contrast] .hero__lead,
+html[data-a11y-contrast] p { color: #000 !important; }
+html[data-a11y-contrast] .card__pv,
+html[data-a11y-contrast] .badge { background: #000 !important; color: #FFF !important; }
+html[data-a11y-contrast] .card__media img,
+html[data-a11y-contrast] .hero__card img { filter: grayscale(1) contrast(1.15); }
+html[data-a11y-contrast] .hdr select { background: #FFF !important; color: #000 !important; }
+
+/* --- крупные цели нажатия --- */
+html[data-a11y-big] .btn,
+html[data-a11y-big] .icon-btn,
+html[data-a11y-big] .chip,
+html[data-a11y-big] .card__add,
+html[data-a11y-big] .card__fav { min-height: 48px; }
+html[data-a11y-big] .btn { padding: 16px 26px; font-size: 17px; }
+html[data-a11y-big] .hdr nav a { padding: 12px 14px; }
+
+/* --- ссылки подчёркнуты --- */
+html[data-a11y-links] a { text-decoration: underline !important; text-underline-offset: 3px; }
+html[data-a11y-links] .btn { text-decoration: none !important; }
+
+/* --- читаемость: интерлиньяж и межбуквенное --- */
+html[data-a11y-read] body,
+html[data-a11y-read] p,
+html[data-a11y-read] .hero__lead { line-height: 1.85 !important; letter-spacing: .012em !important; }
+html[data-a11y-read] .card__name { line-height: 1.5 !important; }
+
+/* --- без анимаций и прозрачности --- */
+html[data-a11y-motion] *,
+html[data-a11y-motion] *::before,
+html[data-a11y-motion] *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-a11y-motion] .hdr { backdrop-filter: none !important; }
+
+/* --- видимый фокус --- */
+html[data-a11y] a:focus-visible,
+html[data-a11y] button:focus-visible,
+html[data-a11y] input:focus-visible,
+html[data-a11y] select:focus-visible,
+html[data-a11y] summary:focus-visible {
+  outline: 3px solid #0B57D0 !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}
+html[data-a11y-contrast] a:focus-visible,
+html[data-a11y-contrast] button:focus-visible {
+  outline: 3px solid #000 !important;
+  background: #FFEE00 !important;
+  color: #000 !important;
+}
+
+/* --- панель доступности --- */
+.a11y-fab {
+  position: fixed; left: 18px; bottom: 18px; z-index: 9999;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0 16px; height: 46px; border-radius: 999px;
+  background: #0B3B2E; color: #fff; border: 0; cursor: pointer;
+  font: 600 14px/1 "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 14px 30px -18px rgba(0,0,0,.7);
+}
+.a11y-fab:hover { transform: translateY(-1px); }
+.a11y-fab b { font-size: 17px; }
+
+.a11y-panel {
+  position: fixed; left: 18px; bottom: 76px; z-index: 9999;
+  width: 286px; max-height: 74vh; overflow: auto;
+  padding: 14px; border-radius: 18px;
+  background: #fff; color: #111; border: 1px solid rgba(0,0,0,.14);
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.55);
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+.a11y-panel[hidden] { display: none; }
+.a11y-panel h3 { margin: 0 0 10px; font-size: 15px; }
+.a11y-row { display: grid; gap: 8px; margin-bottom: 12px; }
+.a11y-row__lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #55605a; }
+.a11y-seg { display: flex; gap: 6px; }
+.a11y-seg button {
+  flex: 1; height: 38px; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid rgba(0,0,0,.16); background: #fff; color: #111; font-weight: 600;
+}
+.a11y-seg button.is-on { background: #0B3B2E; color: #fff; border-color: #0B3B2E; }
+.a11y-toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 9px 10px; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid rgba(0,0,0,.12); background: #fff; color: #111;
+  font: 600 13.5px/1.2 "Segoe UI", system-ui, sans-serif; text-align: left;
+}
+.a11y-toggle.is-on { border-color: #0B3B2E; background: rgba(23,102,75,.10); }
+.a11y-toggle i {
+  width: 34px; height: 20px; border-radius: 999px; flex: none;
+  background: rgba(0,0,0,.18); position: relative;
+}
+.a11y-toggle i::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 14px; height: 14px; border-radius: 50%; background: #fff;
+}
+.a11y-toggle.is-on i { background: #17664B; }
+.a11y-toggle.is-on i::after { left: 17px; }
+.a11y-reset {
+  width: 100%; height: 38px; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid rgba(0,0,0,.16); background: #F1F1F1; color: #111; font-weight: 600;
+}
+.a11y-hint { margin: 8px 0 0; font-size: 11.5px; color: #667; line-height: 1.4; }
+html[data-a11y-contrast] .a11y-panel { border: 2px solid #000; }
+
+/* --- контраст: добивка частных случаев --- */
+html[data-a11y-contrast] .hero,
+html[data-a11y-contrast] .cat-hero,
+html[data-a11y-contrast] .faq,
+html[data-a11y-contrast] .how,
+html[data-a11y-contrast] .brands,
+html[data-a11y-contrast] .vcard,
+html[data-a11y-contrast] .phero,
+html[data-a11y-contrast] section { background: #FFFFFF !important; }
+html[data-a11y-contrast] .hero h1,
+html[data-a11y-contrast] .hero h1 *,
+html[data-a11y-contrast] h1, html[data-a11y-contrast] h2,
+html[data-a11y-contrast] h3, html[data-a11y-contrast] h4 { color: #000 !important; }
+html[data-a11y-contrast] .hero em { color: #000 !important; }
+html[data-a11y-contrast] .goal { border-left-color: #000 !important; }
+html[data-a11y-contrast] .step__n { color: #000 !important; }
+html[data-a11y-contrast] .hdr select,
+html[data-a11y-contrast] .lang {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border: 2px solid #000 !important;
+}
+html[data-a11y-contrast] .hdr select option { background: #fff; color: #000; }
+html[data-a11y-contrast] .hdr *:not(select):not(option) { color: #FFFFFF !important; }
+html[data-a11y-contrast] .hdr select, html[data-a11y-contrast] .hdr select * { color: #000 !important; }
+html[data-a11y-contrast] .hero__badge,
+html[data-a11y-contrast] .hero__float { background: #FFF !important; color: #000 !important; border: 2px solid #000 !important; }
+html[data-a11y-contrast] .hero__badge *,
+html[data-a11y-contrast] .hero__float * { color: #000 !important; }
+html[data-a11y-contrast] .faq summary { color: #000 !important; }
+html[data-a11y-contrast] .brand-card__img img,
+html[data-a11y-contrast] .card__media img { filter: grayscale(1) contrast(1.2) !important; }
+
+/* --- контраст: чистим лишние плашки в шапке --- */
+html[data-a11y-contrast] .hdr nav a.is-active,
+html[data-a11y-contrast] .hdr nav a[aria-current] {
+  background: transparent !important;
+  color: #FFF !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+  padding: 8px 6px !important;
+  border-radius: 0 !important;
+}
+html[data-a11y-contrast] .hdr__cta > * { background: transparent !important; }
+html[data-a11y-contrast] .hdr select,
+html[data-a11y-contrast] .hdr .lang {
+  border-radius: 6px !important;
+  min-height: 36px;
+  padding: 4px 8px !important;
+}
+html[data-a11y-contrast] .icon-btn {
+  background: #FFF !important;
+  color: #000 !important;
+  border: 2px solid #000 !important;
+}
+html[data-a11y-contrast] .hdr .icon-btn svg { stroke: #000 !important; }
+head, html[data-a11y-contrast] .skin-btn { display: none !important; }
+
+/* --- крупный ползунок прокрутки в панели --- */
+.a11y-panel::-webkit-scrollbar { width: 16px; }
+.a11y-panel::-webkit-scrollbar-track {
+  background: #E7EDE9; border-radius: 10px; margin: 6px 0;
+}
+.a11y-panel::-webkit-scrollbar-thumb {
+  background: #0B3B2E; border-radius: 10px; border: 3px solid #E7EDE9;
+  min-height: 48px;
+}
+.a11y-panel::-webkit-scrollbar-thumb:hover { background: #17664B; }
+html[data-a11y-contrast] .a11y-panel { scrollbar-color: #000 #FFF; }
+html[data-a11y-contrast] .a11y-panel::-webkit-scrollbar-track { background: #FFF; border: 2px solid #000; }
+html[data-a11y-contrast] .a11y-panel::-webkit-scrollbar-thumb { background: #000; border: 3px solid #FFF; }
+
+/* --- элементы панели крупнее --- */
+.a11y-toggle { min-height: 44px; }
+.a11y-seg button { height: 44px; }
+.a11y-reset { height: 44px; }
+
+/* --- панель не масштабируется вместе со страницей: иначе при 200% она уезжает за край --- */
+html[data-a11y-scale="125"] .a11y-panel,
+html[data-a11y-scale="125"] .a11y-fab { zoom: 0.8; }
+html[data-a11y-scale="150"] .a11y-panel,
+html[data-a11y-scale="150"] .a11y-fab { zoom: 0.6667; }
+html[data-a11y-scale="200"] .a11y-panel,
+html[data-a11y-scale="200"] .a11y-fab { zoom: 0.5; }
+
+/* --- панель всегда в экране и прокручивается --- */
+.a11y-panel {
+  max-height: min(80vh, 660px) !important;
+  max-width: calc(100vw - 36px);
+  overflow-y: scroll !important;      /* дорожка ползунка видна всегда */
+  scrollbar-gutter: stable;
+  padding-right: 18px;                /* текст не заезжает под ползунок */
+}
+.a11y-fab { max-width: calc(100vw - 36px); }
+
+
+/* ================= крупная версия панели и кнопки ================= */
+.a11y-fab {
+  height: 64px !important;
+  padding: 0 26px !important;
+  font-size: 17px !important;
+  border-radius: 999px !important;
+  gap: 10px !important;
+  left: 20px !important;
+  bottom: 20px !important;
+}
+.a11y-fab b {
+  font-size: 24px !important;
+  line-height: 1 !important;
+  width: 30px; height: 30px; display: grid; place-items: center;
+}
+
+.a11y-panel {
+  width: min(660px, calc(100vw - 44px)) !important;
+  max-height: min(82vh, 720px) !important;
+  padding: 20px 22px 18px !important;
+  font-size: 15.5px !important;
+  line-height: 1.5 !important;
+  bottom: 96px !important;
+}
+.a11y-panel h3 { font-size: 19px !important; margin-bottom: 14px !important; }
+
+/* размер текста — отдельной строкой на всю ширину */
+.a11y-panel .a11y-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px !important; margin-bottom: 14px !important; }
+.a11y-panel .a11y-row__lbl,
+.a11y-panel .a11y-seg,
+.a11y-panel .a11y-reset { grid-column: 1 / -1; }
+
+.a11y-seg button { height: 50px !important; font-size: 15.5px !important; }
+.a11y-toggle {
+  min-height: 54px !important;
+  font-size: 15px !important;
+  padding: 10px 14px !important;
+  gap: 12px !important;
+}
+.a11y-toggle i { width: 42px !important; height: 24px !important; }
+.a11y-toggle i::after { width: 18px !important; height: 18px !important; top: 3px !important; }
+.a11y-toggle.is-on i::after { left: 21px !important; }
+.a11y-reset { height: 50px !important; font-size: 15.5px !important; }
+.a11y-hint { font-size: 13px !important; margin-top: 12px !important; }
+
+/* на узком экране — одна колонка */
+@media (max-width: 620px) {
+  .a11y-panel .a11y-row { grid-template-columns: 1fr; }
+  .a11y-panel { width: calc(100vw - 32px) !important; padding: 16px !important; }
+  .a11y-fab { height: 58px !important; font-size: 15.5px !important; padding: 0 18px !important; }
+}
