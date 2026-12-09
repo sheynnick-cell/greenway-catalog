@@ -204,3 +204,32 @@ body.page-catalog::after { display: none !important; }
 .goals__in span:not(.btn) { color: #143A2A !important; }
 .goals__in .eyebrow { color: #17664B !important; }
 .goals__in .btn { color: #0B3B2E !important; }
+
+/* ============================================================
+   ИСПРАВЛЕНИЯ ЧИТАЕМОСТИ (v5)
+   Контактный CSS задаёт белый текст внутри визитки — на светлой
+   мятной панели он невидим. Перебиваем с повышенной специфичностью.
+   ============================================================ */
+.vcard__side .vcard__points li,
+.vcard__side .vcard__points li span,
+.vcard__side .vcard__points li a,
+.vcard__side .vcard__status,
+.vcard__side .vcard__status span,
+.vcard__side .vcard__contacts a,
+.vcard__side .vcard__contacts a span {
+  color: #14432A !important;
+  opacity: 1 !important;
+}
+.vcard__side .vcard__points li svg,
+.vcard__side .vcard__contacts svg { color: #17664B !important; }
+.vcard__side .vcard__points { opacity: 1 !important; }
+
+/* визуально отделяем мяту от классики: фон с мятным градиентом */
+body {
+  background:
+    radial-gradient(1200px 600px at 15% -10%, #DFF7EC 0%, transparent 60%),
+    linear-gradient(180deg, #E9FBF3 0%, #F5FFFA 45%, #EAFBF4 100%) !important;
+  background-attachment: fixed !important;
+}
+.hdr { background: rgba(233, 251, 243, .92) !important; }
+.sections, .brands, .how, .faq { background: transparent !important; }

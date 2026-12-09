@@ -32,7 +32,7 @@
         document.head.appendChild(css);
       }
       var base = location.pathname.indexOf("/concepts/") >= 0 ? "../" : "";
-      css.href = base + "assets/css/skin-" + id + ".css?v=4";
+      css.href = base + "assets/css/skin-" + id + ".css?v=5";
       root.setAttribute("data-skin", id);
     }
     if (save !== false) { try { localStorage.setItem(KEY, id); } catch (e) {} }
@@ -130,6 +130,7 @@
   if (document.readyState !== "loading") boot();
   else document.addEventListener("DOMContentLoaded", boot);
 })();
+
 
 
 
