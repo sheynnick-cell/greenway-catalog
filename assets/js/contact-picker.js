@@ -6,7 +6,7 @@
   var CFG = (window.GW_CONFIG || {}).partner || {};
 
   function channels() {
-    return [
+    var all = [
       { id: "max", label: "MAX", href: CFG.max || "#", icon: "max" },
       { id: "vk", label: "ВКонтакте", href: CFG.vk || "#", icon: "vk" },
       { id: "whatsapp", label: "WhatsApp", href: CFG.whatsapp || "#", icon: "wa" },
@@ -14,6 +14,8 @@
       { id: "instagram", label: "Instagram", href: CFG.instagram || "#", icon: "ig" },
       { id: "email", label: "Почта", href: CFG.email || "#", icon: "mail" }
     ];
+    /* каналы без ссылки не показываем (например, Instagram на паузе) */
+    return all.filter(function (c) { return c.href && c.href !== "#"; });
   }
 
   var SVG = {
@@ -108,3 +110,4 @@
   if (document.readyState !== "loading") boot();
   else document.addEventListener("DOMContentLoaded", boot);
 })();
+

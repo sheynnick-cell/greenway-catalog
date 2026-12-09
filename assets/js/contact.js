@@ -50,7 +50,7 @@
         '<span data-i18n="contact_title">Связаться</span>' +
       '</button>' +
       '<div class="cw__panel" hidden>' +
-        CHANNELS.map(function (c) {
+        CHANNELS.filter(function (c) { return c.key === "chat" || href(c.key) !== "#"; }).map(function (c) {
           return '<a class="cw__item" data-cw="' + c.key + '" href="' + href(c.key) + '"' +
             (c.key === "chat" ? "" : ' target="_blank" rel="noopener"') + '>' +
             '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">' +
@@ -86,6 +86,7 @@
   if (document.readyState !== "loading") build();
   else document.addEventListener("DOMContentLoaded", build);
 })();
+
 
 
 

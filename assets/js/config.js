@@ -28,7 +28,7 @@ window.GW_CONFIG = {
     // --- социальные сети (ВК обязателен, остальное по желанию) ---
     vk: "https://vk.ru/elena_lukina6873",
     max: "https://max.ru/join/6cUsxq0jyajlPqu4ehSZ3IFfQy8HUAGNX4E7eLcwFO0",   // группа MAX
-    instagram: "https://instagram.com/elena_lukina_greenway",
+    instagram: "",                          // на паузе; ссылка появится — впишите сюда
     vkLabel: "ВКонтакте",
     vkMembers: "",            // число участников/подписчиков (если это группа)
     youtube: "",
@@ -151,6 +151,7 @@ window.GW_LINKS = (function () {
     },
   };
 })();
+
 
 
 
