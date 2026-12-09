@@ -279,34 +279,58 @@
     };
   }
 
-  /* ---------- ответ через API (если задан endpoint) ---------- */
+  /* ---------- ответ через API (если задан endpoint) ----------
+     Любая ошибка, таймаут или пустой ответ => null, и помощник отвечает
+     скриптовой логикой. После первого сбоя бэкенд больше не дёргаем в этой сессии. */
+  function apiDisabled() {
+    try { return sessionStorage.getItem("gw_ai_off") === "1"; } catch { return false; }
+  }
+  function disableApi() {
+    try { sessionStorage.setItem("gw_ai_off", "1"); } catch {}
+  }
+
   async function apiAnswer(text) {
     const endpoint = (aiCfg.endpoint || "").trim();
-    if (!endpoint) return null;
+    if (!endpoint || apiDisabled()) return null;
+
+    const timeoutMs = Number(aiCfg.timeoutMs || 8000);
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+
     try {
       const r = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: ctrl ? ctrl.signal : undefined,
         body: JSON.stringify({
           message: text,
-          history: S.history.slice(-8),
+          history: S.history.slice(-6),
           context: { partner: p.name, refLink: GW_LINKS.raw(), page: location.pathname },
         }),
       });
-      if (!r.ok) return null;
+      if (!r.ok) { disableApi(); return null; }
       const d = await r.json();
       if (!d || !d.reply) return null;
-      let html = String(d.reply);
-      /* разрешаем только безопасную разметку: сначала экранируем всё,
-         затем восстанавливаем ссылки — но ТОЛЬКО http(s), иначе javascript:/data: уводят XSS */
-      html = GW.esc(html).replace(/&lt;a href=&quot;([^&]*?)&quot;&gt;/g, function (m, href) {
+
+      let html = GW.esc(String(d.reply));
+      /* 1) markdown-ссылки [текст](https://...) → безопасный якорь */
+      html = html.replace(/\[([^\]]{1,120})\]\((https?:\/\/[^\s)]+)\)/g, function (m, label, url) {
+        return '<a href="' + url.replace(/"/g, "&quot;") + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+      });
+      /* 2) html-подобные ссылки из бэкенда — только http(s) */
+      html = html.replace(/&lt;a href=&quot;([^&]*?)&quot;&gt;/g, function (m, href) {
         const url = String(href).trim();
         if (!/^https?:\/\//i.test(url)) return "";
         return '<a href="' + url.replace(/"/g, "&quot;") + '" target="_blank" rel="noopener noreferrer">';
       });
+      /* 3) прочая markdown-разметка не нужна */
+      html = html.replace(/\*\*([^*]{1,80})\*\*/g, "$1").replace(/`([^`]{1,80})`/g, "$1");
       return { html };
     } catch {
+      disableApi();
       return null;
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   }
 
@@ -337,4 +361,5 @@
     if (location.hash === "#ai") toggle(true);
   });
 })();
+
 
