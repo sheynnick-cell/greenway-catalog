@@ -26,3 +26,6 @@ __pycache__/
 concepts.bak-*/
 diag.html
 gw.ico
+
+# дизайн-концепты не публикуются (экспериментальные страницы)
+concepts/

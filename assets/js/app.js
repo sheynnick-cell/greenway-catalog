@@ -463,13 +463,15 @@
     const p = (window.GW_CONFIG && window.GW_CONFIG.partner) || {};
     document.querySelectorAll("[data-href]").forEach((a) => {
       const k = a.dataset.href;
-      if (k === "phone" && p.phoneHref) a.href = p.phoneHref;
-      if (k === "telegram" && p.telegram) a.href = p.telegram;
-      if (k === "whatsapp" && p.whatsapp) a.href = p.whatsapp;
-      if (k === "email" && p.email) a.href = p.email;
-      if (k === "vk") a.href = p.vk || "#";
-      if (k === "max") a.href = p.max || "#";
-      if (k === "instagram") a.href = p.instagram || "#";
+      const target = {
+        phone: p.phoneHref, telegram: p.telegram, whatsapp: p.whatsapp,
+        email: p.email, vk: p.vk, max: p.max, instagram: p.instagram,
+      }[k] || "";
+      if (target) { a.href = target; }
+      else {
+        /* канал не настроен в конфиге — не показываем «мёртвую» ссылку */
+        (a.closest("li") || a).style.display = "none";
+      }
     });
     document.querySelectorAll("[data-copy-ref]").forEach((b) =>
       b.addEventListener("click", (e) => { e.preventDefault(); GW.copy(GW_LINKS.home(), "Реферальная ссылка скопирована"); }));
@@ -491,6 +493,7 @@
 (document.readyState !== "loading"
   ? function () { setTimeout(function () { if (window.GW.localize) window.GW.localize(); }, 30); }
   : function () { document.addEventListener("DOMContentLoaded", function () { setTimeout(function () { if (window.GW.localize) window.GW.localize(); }, 30); }); })();
+
 
 
 

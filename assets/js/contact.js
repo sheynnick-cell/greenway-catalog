@@ -2,6 +2,8 @@
    Контакты берутся из config.js (partner.*), поэтому правятся в одном месте. */
 (function () {
   var CFG = (window.GW_CONFIG || {}).partner || {};
+  /* каналы без ссылки в конфиге не показываем */
+  function hasHref(c) { return !!(c && c.href && c.href !== '#'); }
 
   var CHANNELS = [
     { key: "chat", label: "Чат на сайте", i18n: "contact_chat", icon: "chat" },
@@ -84,6 +86,7 @@
   if (document.readyState !== "loading") build();
   else document.addEventListener("DOMContentLoaded", build);
 })();
+
 
 
 

@@ -11,12 +11,12 @@ window.GW_CONFIG = {
     photo: "assets/partner/photo.jpg",     // <-- фото партнёра (квадрат, от 600×600)
     photoFallback: "ЕЛ",
     city: "Любой пункт выдачи",
-    phone: "+7 (000) 000-00-00",
-    phoneHref: "tel:+70000000000",
+    phone: "",                              // реальный номер, если есть; пусто — блок скрывается
+    phoneHref: "",
     telegram: "https://t.me/+55F_mtxR3doxZDI6",   // группа для обратной связи
     telegramGroup: "https://t.me/+55F_mtxR3doxZDI6",
     telegramLabel: "Группа в Telegram",
-    whatsapp: "https://wa.me/70000000000",
+    whatsapp: "https://chat.whatsapp.com/KgRvJnYnJaQ9dxUlQYF8c9",   // сообщество WhatsApp
     email: "mailto:Elena.Lukina.18@yandex.ru",
     emailLabel: "Elena.Lukina.18@yandex.ru",
     hours: "Ежедневно, 9:00–21:00 (МСК)",
@@ -151,6 +151,8 @@ window.GW_LINKS = (function () {
     },
   };
 })();
+
+
 
 
 
